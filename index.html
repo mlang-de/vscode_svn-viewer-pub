@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-release-repo="mlang-de/vscode_svn-viewer-pub">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RevScope SVN for VS Code</title>
+  <meta name="description" content="Subversion for VS Code: Source Control view, context menus, Show Log and a repository browser. Windows, macOS and Linux.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bf0"/><stop offset="1" stop-color="#1b4aa0"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#brand-bg)"/><path d="M88 30H58a16 16 0 0 0 0 32h12a16 16 0 0 1 0 32H40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="30" r="10" fill="#fff"/><circle cx="64" cy="62" r="9" fill="#ffc83d" stroke="#fff" stroke-width="5"/><circle cx="40" cy="94" r="10" fill="#fff"/></svg>
+        RevScope SVN
+      </a>
+      <nav>
+        <a href="#download">Download</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#features">Features</a>
+        <a href="project.html">Under the hood</a>
+        <a href="cra-iec62443/">CRA / IEC 62443</a>
+        <a data-repo-link href="https://github.com/mlang-de/vscode_svn-viewer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <img class="hero-logo" src="favicon.svg" width="88" height="88" alt="">
+        <p class="eyebrow">Free VS Code extension · Windows, macOS, Linux</p>
+        <h1>Subversion, right inside VS Code.</h1>
+        <p class="lead">Source Control view, Show Log, a repository browser with favorites and search, branches and tags, and a progress window. One extension for Windows, macOS and Linux.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" id="hero-download" data-download href="#download">Download the extension</a>
+          <a class="btn btn-ghost" href="#download">All platforms</a>
+        </div>
+        <p class="hint" id="hero-hint">Latest release · <code>revscope-svn.vsix</code></p>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section section-alt">
+      <div class="wrap">
+        <h2>See it in VS Code</h2>
+        <p class="section-lead">Screenshots of the real extension in VS Code, taken with a made-up demo repository.</p>
+        <div class="shot-grid">
+          <figure class="shot">
+            <a href="screenshots/repo-browser-dark.png" data-shot="repo-browser">
+              <picture>
+                <source srcset="screenshots/repo-browser-dark.png" media="(prefers-color-scheme: dark)">
+                <img src="screenshots/repo-browser-light.png" width="1440" height="900" loading="lazy" alt="Repo Browser in VS Code">
+              </picture>
+            </a>
+            <figcaption><strong>Repo Browser.</strong> Favorites on top, a filter that searches three folder levels deep, and a file list with revision, author, size and date.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="screenshots/log-dark.png" data-shot="log">
+              <picture>
+                <source srcset="screenshots/log-dark.png" media="(prefers-color-scheme: dark)">
+                <img src="screenshots/log-light.png" width="1440" height="900" loading="lazy" alt="Show Log with diff in VS Code">
+              </picture>
+            </a>
+            <figcaption><strong>Show Log with diff.</strong> Filter the history, select a revision and double-click a changed path to compare it with the previous revision.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="screenshots/progress-dark.png" data-shot="progress">
+              <picture>
+                <source srcset="screenshots/progress-dark.png" media="(prefers-color-scheme: dark)">
+                <img src="screenshots/progress-light.png" width="1440" height="900" loading="lazy" alt="Progress window in VS Code">
+              </picture>
+            </a>
+            <figcaption><strong>Progress window.</strong> Update, checkout, export, commit and revert list every file svn touches.</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="screenshots/source-control-dark.png" data-shot="source-control">
+              <picture>
+                <source srcset="screenshots/source-control-dark.png" media="(prefers-color-scheme: dark)">
+                <img src="screenshots/source-control-light.png" width="1440" height="900" loading="lazy" alt="Source Control with recent commit messages in VS Code">
+              </picture>
+            </a>
+            <figcaption><strong>Source Control.</strong> Changes and unversioned files in the familiar VS Code view, a click opens the diff against BASE. Reuse a recent commit message from the picker or the Recent Commits view.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="wrap">
+        <h2>Download</h2>
+        <p class="section-lead">The extension is a single <code>.vsix</code> file that works on every platform. Pick your system to get the matching steps for installing the svn command line client.</p>
+
+        <div class="os-grid">
+          <article class="os-card" data-os="windows">
+            <div class="os-head">
+              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z" fill="currentColor"/></svg>
+              <h3>Windows</h3>
+              <span class="badge">Your system</span>
+            </div>
+            <a class="btn btn-primary btn-block" data-download href="#">Download for Windows</a>
+            <ol class="steps">
+              <li>Install an svn command line client (<code>svn.exe</code>), see <a href="https://subversion.apache.org/packages.html">Subversion binary packages</a>.</li>
+              <li>In VS Code: Extensions view › <code>…</code> › <strong>Install from VSIX…</strong></li>
+            </ol>
+            <p class="note">Logins already saved in svn's credential cache are reused automatically.</p>
+          </article>
+
+          <article class="os-card" data-os="mac">
+            <div class="os-head">
+              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.9-.9-3.1-.8c-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.4-.9-2.4-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2-.5 2.7-1.3z" fill="currentColor"/></svg>
+              <h3>macOS</h3>
+              <span class="badge">Your system</span>
+            </div>
+            <a class="btn btn-primary btn-block" data-download href="#">Download for macOS</a>
+            <ol class="steps">
+              <li>Install an svn command line client, see <a href="https://subversion.apache.org/packages.html">Subversion binary packages</a>.</li>
+              <li>In VS Code: Extensions view › <code>…</code> › <strong>Install from VSIX…</strong> and pick the downloaded file.</li>
+              <li>Or in the Terminal: <code class="copy">code --install-extension ~/Downloads/revscope-svn.vsix</code> (once run <strong>Shell Command: Install 'code' command in PATH</strong> from the VS Code command palette).</li>
+            </ol>
+            <p class="note">svn is found on the <code>PATH</code> and in the usual install folders.</p>
+          </article>
+
+          <article class="os-card" data-os="linux">
+            <div class="os-head">
+              <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c-2.2 0-3.6 1.8-3.6 4.4 0 1.3.3 2.2-.4 3.4-.9 1.4-2.6 3.6-2.6 6.2 0 .7.1 1.3.4 1.8-.6.3-1.6.6-1.6 1.5 0 1.1 1.8 1.2 3.4 1.7 1.1.4 1.9.6 2.6 0 .5-.4 1.2-.5 1.8-.5s1.3.1 1.8.5c.7.6 1.5.4 2.6 0 1.6-.5 3.4-.6 3.4-1.7 0-.9-1-1.2-1.6-1.5.3-.5.4-1.1.4-1.8 0-2.6-1.7-4.8-2.6-6.2-.7-1.2-.4-2.1-.4-3.4 0-2.6-1.4-4.4-3.6-4.4zm-1.5 4.1c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1zm3 0c.4 0 .7.5.7 1.1s-.3 1.1-.7 1.1-.7-.5-.7-1.1.3-1.1.7-1.1zM12 9.4c.9 0 2 .6 2 1s-1.1 1.1-2 1.1-2-.7-2-1.1 1.1-1 2-1z" fill="currentColor"/></svg>
+              <h3>Linux</h3>
+              <span class="badge">Your system</span>
+            </div>
+            <a class="btn btn-primary btn-block" data-download href="#">Download for Linux</a>
+            <ol class="steps">
+              <li>Install the <code>subversion</code> package, for example <code class="copy">sudo apt install subversion</code> or <code class="copy">sudo dnf install subversion</code></li>
+              <li>Install the extension: <code class="copy">code --install-extension revscope-svn.vsix</code></li>
+            </ol>
+            <p class="note">Needs svn 1.10 or newer, 1.14 recommended.</p>
+          </article>
+        </div>
+
+        <p class="fineprint">
+          Older versions and release notes: <a data-releases-link href="https://github.com/mlang-de/vscode_svn-viewer/releases">all releases</a>.
+          If svn is installed somewhere else, set <code>revscopesvn.path</code> in the VS Code settings.
+        </p>
+      </div>
+    </section>
+
+    <section id="features" class="section section-alt">
+      <div class="wrap">
+        <h2>Features</h2>
+        <p class="section-lead">Everything below is built into the extension itself, with no external tools or windows in between.</p>
+        <div class="feature-grid">
+          <div class="feature">
+            <h3>Source Control view</h3>
+            <p>Changes, changelists, conflicts and unversioned files. Write the message in the input box and commit with <kbd>Ctrl</kbd>+<kbd>Enter</kbd>.</p>
+          </div>
+          <div class="feature">
+            <h3>Recent commit messages</h3>
+            <p>Pick one of your last messages or a log message from the history button, or click one in the <strong>Recent Commits</strong> view below Source Control.</p>
+          </div>
+          <div class="feature">
+            <h3>Explorer and editor</h3>
+            <p>Status badges, gutter markers and an <strong>SVN</strong> context menu with Update, Commit, Revert, Add, Delete, svn:ignore, Resolve and more.</p>
+          </div>
+          <div class="feature">
+            <h3>Show Log</h3>
+            <p>Revisions loaded in blocks, filter by text, author and date, changed paths. Compare two revisions, diff to any revision or the working copy, unified diff, revert the changes of a revision.</p>
+          </div>
+          <div class="feature">
+            <h3>Blame</h3>
+            <p>Revision, author and date in front of every line, recent changes highlighted. Hover a line for the log message, the diff of that revision and the blame before it.</p>
+          </div>
+          <div class="feature">
+            <h3>Cleanup and patches</h3>
+            <p>Cleanup with options to delete unversioned or ignored files, revert all changes and vacuum pristine copies. Create a patch from selected changes and apply a patch file after a dry run.</p>
+          </div>
+          <div class="feature">
+            <h3>Repo Browser</h3>
+            <p>Browse the server without a checkout: URL bar, revision picker, folder tree and sortable file list with revision, author, size, date and lock. Open, Save As, Checkout, Export, Show Log.</p>
+          </div>
+          <div class="feature">
+            <h3>Search the repository</h3>
+            <p>The filter above the tree finds folders three levels deep; typing a name jumps to it; the keyboard works like in the Explorer.</p>
+          </div>
+          <div class="feature">
+            <h3>Change the repository</h3>
+            <p>Create folders, add files, import a folder, rename, move, copy and delete right on the server, also by drag and drop. Each change asks for a log message.</p>
+          </div>
+          <div class="feature">
+            <h3>Branch and tag</h3>
+            <p>Create a branch or tag from the repo browser, from a revision in Show Log or from a working copy folder; the target suggests <code>branches/</code> or <code>tags/</code> of the project.</p>
+          </div>
+          <div class="feature">
+            <h3>Progress window</h3>
+            <p>Checkout, update, export, commit and revert list every file svn touches, live and in colour, with Cancel.</p>
+          </div>
+          <div class="feature">
+            <h3>Properties and externals</h3>
+            <p>Edit svn properties of files and folders with editors for keywords, line endings and ignore lists. svn:externals as a table with validation and Fetch HEAD.</p>
+          </div>
+          <div class="feature">
+            <h3>Repository list</h3>
+            <p>Go above a repository root to see every repository on an SVNParentPath server.</p>
+          </div>
+          <div class="feature">
+            <h3>Favorites</h3>
+            <p>Pin repositories and folders with a star. They show up in the repo browser and in the side bar.</p>
+          </div>
+          <div class="feature">
+            <h3>Logins and certificates</h3>
+            <p>Asks for a login once and passes the password to svn without the command line. Logins and server certificates accepted in svn before are reused, and an untrusted certificate can be accepted permanently right in VS Code.</p>
+          </div>
+          <div class="feature">
+            <h3>Automatic updates</h3>
+            <p>Checks the GitHub Releases every 6 hours and installs new versions. Set <code>revscopesvn.extensionUpdates</code> to <code>notify</code> or <code>off</code>, or run <strong>SVN: Check for Extension Updates</strong>.</p>
+          </div>
+          <div class="feature">
+            <h3>Windows, macOS and Linux</h3>
+            <p>One <code>.vsix</code> for every system. Uses your svn command line client and its settings, nothing else to install.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>RevScope SVN for VS Code · MIT License</span>
+      <a href="cra-iec62443/">Security: CRA and IEC 62443</a>
+      <a data-repo-link href="https://github.com/mlang-de/vscode_svn-viewer">Project on GitHub</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

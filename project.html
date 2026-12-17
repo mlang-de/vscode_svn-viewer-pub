@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-release-repo="mlang-de/vscode_svn-viewer-pub">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Under the hood · RevScope SVN for VS Code</title>
+  <meta name="description" content="How RevScope SVN is built, tested on Windows, macOS and Linux, released and kept secure, and what one person and an AI coding agent built in about eight hours.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- The figures in data-stat and data-bar elements are counted from the repository by
+       scripts/project-stats.mjs when .github/workflows/pages.yml publishes the page. -->
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bf0"/><stop offset="1" stop-color="#1b4aa0"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#brand-bg)"/><path d="M88 30H58a16 16 0 0 0 0 32h12a16 16 0 0 1 0 32H40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="30" r="10" fill="#fff"/><circle cx="64" cy="62" r="9" fill="#ffc83d" stroke="#fff" stroke-width="5"/><circle cx="40" cy="94" r="10" fill="#fff"/></svg>
+        RevScope SVN
+      </a>
+      <nav>
+        <a href="./#download">Download</a>
+        <a href="./#features">Features</a>
+        <a href="project.html" aria-current="page">Under the hood</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Under the hood · an experiment, not a sales pitch</p>
+        <h1>An svn client for VS Code, built and shipped like a product.</h1>
+        <p class="lead">How RevScope SVN is put together, how every change is tested on Windows, macOS and Linux before it ships, and what protects the update that lands on your developers' machines.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pipeline">From commit to install</a>
+          <a class="btn btn-ghost" href="#security">Security</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="stat-grid">
+          <div class="stat"><strong data-stat="platforms">3</strong><span>operating systems test every pull request</span></div>
+          <div class="stat"><strong data-stat="tests">280</strong><span>unit and integration tests, most against real svn repositories</span></div>
+          <div class="stat"><strong data-stat="e2eScenarios">36</strong><span>end-to-end scenarios inside a real VS Code</span></div>
+          <div class="stat"><strong data-stat="coverage">85 %</strong><span>minimum line coverage of the svn layer, or CI fails</span></div>
+          <div class="stat"><strong data-stat="runtimeDependencies">1</strong><span>runtime dependency in the shipped package</span></div>
+          <div class="stat"><strong>0</strong><span>passwords on the command line</span></div>
+        </div>
+        <p class="fineprint">Counted from the source repository, updated automatically with every change to main.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="wrap">
+        <div class="ai-box">
+          <p class="kicker">How it was built</p>
+          <h2>One person, an AI coding agent, about eight hours</h2>
+          <p class="ai-lead">Not a pitch, just a look at what is possible today. The maintainer decided what to build, set the rules and reviewed every change; an AI coding agent wrote most of the code, the tests and the pipeline you see below. Everything on this page is real and runs in CI.</p>
+          <div class="stat-grid ai-stats">
+            <div class="stat"><strong>~8 h</strong><span>of hands-on time from one person</span></div>
+            <div class="stat"><strong data-stat="pullRequests">50</strong><span>pull requests, each reviewed and approved</span></div>
+            <div class="stat"><strong data-stat="totalLines">~20,000</strong><span>lines in the repository, blank lines not counted</span></div>
+            <div class="stat"><strong data-stat="testShare">37 %</strong><span>of those lines are tests</span></div>
+          </div>
+          <div class="lines">
+            <h3>Where the lines are</h3>
+            <div class="lines-bar" aria-hidden="true">
+              <span class="c-extension" data-bar="extension" style="flex-grow: 8064"></span>
+              <span class="c-panels" data-bar="panels" style="flex-grow: 2580"></span>
+              <span class="c-tests" data-bar="tests" style="flex-grow: 7404"></span>
+              <span class="c-tooling" data-bar="tooling" style="flex-grow: 2199"></span>
+            </div>
+            <ul class="lines-legend">
+              <li><i class="c-extension"></i><span><b data-stat="linesExtension">~8,100</b> extension (TypeScript)</span></li>
+              <li><i class="c-panels"></i><span><b data-stat="linesPanels">~2,600</b> panels (JavaScript, CSS)</span></li>
+              <li><i class="c-tests"></i><span><b data-stat="linesTests">~7,400</b> tests</span></li>
+              <li><i class="c-tooling"></i><span><b data-stat="linesTooling">~2,200</b> scripts and CI workflows</span></li>
+            </ul>
+          </div>
+          <div class="ai-points">
+            <div><h3>The human sets the course</h3><p>Features, priorities and every merge decision stay with the maintainer.</p></div>
+            <div><h3>Written rules, not hope</h3><p>Architecture rules, test duties and release steps live in the repository and are read before every change.</p></div>
+            <div><h3>Tests as the safety net</h3><p>The agent is fast; the pipeline below is what makes fast safe.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">The tool</p>
+        <h2>What it is</h2>
+        <p class="section-lead">A free VS Code extension that brings the everyday svn work into the editor: Source Control view, Show Log, Blame, a repository browser, branches and tags, properties, patches. It adds no server component and changes nothing on your svn server.</p>
+        <div class="card-grid">
+          <div class="card"><h3>The official svn client underneath</h3><p>Every action runs the svn command line client with <code>--xml --non-interactive</code>. Your svn version, config, cached logins and accepted certificates apply as they are.</p></div>
+          <div class="card"><h3>Native VS Code, not a wrapper</h3><p>Status in the Explorer and gutter, diffs in the VS Code diff editor, panels that follow the light or dark theme.</p></div>
+          <div class="card"><h3>One package for every desktop</h3><p>The same <code>.vsix</code> on Windows, macOS and Linux. No native modules, nothing to compile on install.</p></div>
+          <div class="card"><h3>Updates itself</h3><p>Installed copies check for a new release every six hours; teams can switch that to notify-only or off.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <p class="kicker">Architecture</p>
+        <h2>Four layers, one rule per boundary</h2>
+        <p class="section-lead">The svn layer knows nothing about VS Code, so it is tested with plain Node and real repositories. The boundaries are enforced by the linter, not by convention.</p>
+        <div class="arch">
+          <div class="layers">
+            <div class="layer layer-top"><strong>VS Code</strong><span>Source Control view · Explorer badges · editor gutter and Blame · Show Log, Repo Browser, Properties and Progress panels</span></div>
+            <p class="layer-rule">commands and dialogs through one module, so tests can answer them</p>
+            <div class="layer"><strong>Extension</strong><span>Source Control provider · commands · panels · Blame · updater</span></div>
+            <p class="layer-rule">no VS Code import allowed below this line</p>
+            <div class="layer layer-core"><strong>svn layer</strong><span>finds and runs svn · parses its XML · certificates · progress · repository lists</span></div>
+            <p class="layer-rule"><code>svn … --xml --non-interactive</code></p>
+            <div class="layer layer-base"><strong>svn command line client → your server</strong><span>svn://, http://, https:// or file:// · svn 1.10 or newer, 1.14 recommended</span></div>
+          </div>
+          <div class="card rules">
+            <h3>Rules every change follows</h3>
+            <ul>
+              <li>Passwords go to svn through standard input, never as an argument.</li>
+              <li>Commit messages go through a UTF-8 file, so umlauts survive on every system.</li>
+              <li>Paths with <code>@</code> get a peg revision; no hard-coded path separators.</li>
+              <li>Global options come right after the subcommand, never after <code>--</code>.</li>
+              <li>Every dialog goes through one module; a lint rule rejects direct calls.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">Tests</p>
+        <h2>Five levels, from parser to packaged file</h2>
+        <p class="section-lead">Each level answers a different question. The lower ones are fast and run on every pull request on all three systems; the widest checks run every night.</p>
+        <div class="levels">
+          <div class="card level" style="--w: 560px"><div class="level-head"><strong>Nightly</strong><span class="chip chip-done">every night</span></div><p>Oldest supported svn (1.14.1), oldest supported VS Code and the next VS Code preview, svn over https with a real mod_dav_svn server and login. A failure opens an issue automatically.</p></div>
+          <div class="card level" style="--w: 680px"><div class="level-head"><strong>Packaged</strong><span class="chip chip-done">every PR and release</span></div><p>The exact <code>.vsix</code> is unpacked into VS Code and must activate. A file missing from the package fails the build.</p></div>
+          <div class="card level" style="--w: 800px"><div class="level-head"><strong>End-to-end · <span data-stat="e2eScenarios">36</span> scenarios</strong><span class="chip chip-done">every PR · 3 OS</span></div><p>A real VS Code drives the extension: commit, update, revert, Show Log, Blame, patches, properties, branch and tag in the repository, and the certificate dialog. Dialogs are answered by the test, not skipped. Each feature reports on its own, so one failure does not hide the rest.</p></div>
+          <div class="card level" style="--w: 920px"><div class="level-head"><strong>Integration</strong><span class="chip chip-done">every PR · 3 OS</span></div><p>Each run creates fresh repositories with a fixed history, starts its own svn server and an https server with a self-signed certificate. If svn is missing, these tests fail instead of quietly skipping.</p></div>
+          <div class="card level"><div class="level-head"><strong>Unit</strong><span class="chip chip-done">every PR · 3 OS</span></div><p>XML parsers, URL and path handling, certificates, the update logic with every setting, the check of every message a panel sends, and the scripts of every panel loaded in a simulated browser.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="section">
+      <div class="wrap">
+        <p class="kicker">Workflow and release</p>
+        <h2>From a change to your developers' editors</h2>
+        <p class="section-lead">A release is only built from a commit whose full CI run is green, and the file that is published is the file that was tested.</p>
+        <ol class="pipeline">
+          <li class="card"><span class="step">1 · Draft</span><h3>Pull request</h3><p>Every change, with a CHANGELOG entry and tests. Drafts run no CI.</p></li>
+          <li class="card"><span class="step">2 · Review</span><h3>Maintainer approves</h3><p>Only then is it marked ready, and CI starts.</p></li>
+          <li class="card"><span class="step">3 · CI</span><h3>Windows, macOS, Linux</h3><p>Static checks, all test levels, package check. A new commit cancels the old run.</p></li>
+          <li class="card"><span class="step">4 · Merge</span><h3>Up to date with main</h3><p>Same tree as tested: the green result is reused, not rerun.</p></li>
+          <li class="card"><span class="step">5 · Release</span><h3>Version tag</h3><p>Waits for green CI, tests again, smoke-tests the exact file, attaches its SBOM, a test report from that CI run and the frozen security documents, notes from the CHANGELOG.</p></li>
+          <li class="card is-last"><span class="step">6 · Rollout</span><h3>Download and update</h3><p>Published download is re-checked; installed copies pick it up within six hours.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">Quality gates</p>
+        <h2>What has to pass before anything merges</h2>
+        <p class="section-lead">All of these run automatically on every pull request.</p>
+        <div class="table-box">
+          <table class="gates">
+            <thead><tr><th>Gate</th><th>What it catches</th></tr></thead>
+            <tbody>
+              <tr><td>Type check</td><td>Strict TypeScript across extension and tests</td></tr>
+              <tr><td>Type-aware lint</td><td>Unhandled promises, and the architecture rules above</td></tr>
+              <tr><td>Manifest check</td><td>Menus pointing at missing commands, a release without CHANGELOG section</td></tr>
+              <tr><td>Coverage</td><td>The svn layer below <span data-stat="coverage">85 %</span> line coverage, or the rest of the extension below its own, lower minimum</td></tr>
+              <tr><td>Dependency audit</td><td>A known vulnerability in anything that ships in the package</td></tr>
+              <tr><td>Package contents</td><td>Missing runtime files, or sources and tests leaking into the package</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="wrap">
+        <p class="kicker">Security</p>
+        <h2>What protects your developers' machines</h2>
+        <p class="section-lead">An extension that updates itself is part of your supply chain. This is what is in place today and what is being finished now.</p>
+        <div class="card-grid card-grid-wide">
+          <div class="card"><span class="chip chip-done">in place</span><h3>Credentials stay off the command line</h3><p>Asked once, passed to svn through standard input, so they never show up in process lists.</p></div>
+          <div class="card"><span class="chip chip-done">in place</span><h3>Certificates you can check</h3><p>Before an untrusted server certificate is accepted, the dialog shows host, issuer, validity and SHA-256 fingerprint, and stores exactly that certificate.</p></div>
+          <div class="card"><span class="chip chip-done">in place</span><h3>Only in trusted folders</h3><p>The extension does not run in untrusted folders, and a repository's own settings cannot point it at another program than svn.</p></div>
+          <div class="card"><span class="chip chip-done">in place</span><h3>Pinned and audited supply chain</h3><p>Every CI step is pinned to a fixed commit with the least permissions it needs, and dependency updates arrive monthly as reviewed pull requests. The package ships one library besides its own code; a known vulnerability in it blocks the build.</p></div>
+          <div class="card"><span class="chip chip-done">in place</span><h3>Private vulnerability reports</h3><p>Reports go through a private channel; only the latest release gets fixes, and installed copies are notified within hours.</p></div>
+          <div class="card"><span class="chip chip-done">since 0.4.0</span><h3>Signed updates</h3><p>Every update is checked against a signature built into the extension before it installs; teams can switch to notify-only or off.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <p class="kicker">Roadmap</p>
+        <h2>What comes next</h2>
+        <p class="section-lead">Planned next, in no fixed order.</p>
+        <ul class="pills">
+          <li>Lock and unlock</li>
+          <li>Switch to a branch</li>
+          <li>Merge</li>
+          <li>Relocate</li>
+          <li>Three-way conflict editor</li>
+          <li>Shelving</li>
+          <li>Extension marketplaces</li>
+        </ul>
+        <div class="hero-actions hero-actions-start">
+          <a class="btn btn-primary" data-download href="./#download">Download the extension</a>
+          <a class="btn btn-ghost" data-releases-link href="https://github.com/mlang-de/vscode_svn-viewer/releases">All releases and notes</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>RevScope SVN for VS Code · MIT License</span>
+      <a href="cra-iec62443/">Security: CRA and IEC 62443</a>
+      <a href="./">Back to the start page</a>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

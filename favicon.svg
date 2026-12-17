@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="svn-browser-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3d8bf0"/>
+      <stop offset="1" stop-color="#1b4aa0"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#svn-browser-bg)"/>
+  <path d="M88 30H58a16 16 0 0 0 0 32h12a16 16 0 0 1 0 32H40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="88" cy="30" r="10" fill="#fff"/>
+  <circle cx="64" cy="62" r="9" fill="#ffc83d" stroke="#fff" stroke-width="5"/>
+  <circle cx="40" cy="94" r="10" fill="#fff"/>
+</svg>
